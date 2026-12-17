@@ -13,7 +13,7 @@ dangerous_patterns=(
 )
 
 for pattern in "${dangerous_patterns[@]}"; do
-  if echo "$cmd" | grep -qiE "$pattern"; then
+  if grep -qiE "$pattern" <<<"$cmd"; then
     echo "Blocked: '$cmd' matches dangerous pattern '$pattern'. Propose a safer alternative." >&2
     exit 2
   fi
