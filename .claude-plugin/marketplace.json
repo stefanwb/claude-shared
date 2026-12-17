@@ -6,7 +6,7 @@
     {
       "name": "claude-shared",
       "source": "./",
-      "description": "Engineering agents, the github/gitlab/create-team/spec skills, and the agent spawn-cap hook."
+      "description": "Engineering agents, the github/gitlab/create-team/spec/wrapup skills, and the agent spawn-cap hook."
     },
     {
       "name": "guardrails",
