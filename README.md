@@ -64,7 +64,7 @@ Running inside `claude-docker`? Enable the plugins in the container's settings t
 | `principal-engineer` | opus | session | System design and cross-cutting architectural decisions |
 | `qa-pipeline-expert` | sonnet | session | Testing, linting, and CI/CD pipeline expert |
 | `security-devils-advocate` | opus | session | Adversarial security reviewer |
-| `tech-lead` | opus | low | PR/MR reviewer and pragmatic generalist; cannot spawn subagents |
+| `tech-lead` | opus | medium | PR/MR reviewer and pragmatic generalist; cannot spawn subagents |
 
 "session" means the agent inherits the effort level of the session that spawned it.
 
