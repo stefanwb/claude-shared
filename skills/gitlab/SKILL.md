@@ -90,7 +90,7 @@ Only a push that leaves the diff's scope unchanged — a typo fix, a lint pass, 
 
 **Model and effort.** MR reviews run on Opus at **medium** effort. Delegate the review to the `claude-shared:tech-lead` agent; its definition pins `model: opus` and `effort: medium`, so it is the default path. `/code-review medium` is an alternative only when the session model is already Opus, because `/code-review` runs on the session model. Always type the level: a bare `/code-review` reuses whatever level was typed last, not `medium`. Do not review at the session's default (higher) effort and do not switch to another model.
 
-**One reviewer, no fan-out.** A review is a single agent's job. Do not spawn extra agents to split a review by file, dimension, or verification pass. If a change needs a specialist pass (security, cost), name it in the review and let the user decide. This is part of the delegation policy: never more than 2 agents per session without explicit approval (see the `claude-shared` README).
+**One reviewer, no fan-out.** A review is a single agent's job. Do not spawn extra agents to split a review by file, dimension, or verification pass. If a change needs a specialist pass (security, cost), name it in the review and let the user decide. The one reviewer for a review the user asked for is pre-approved and does not count toward the delegation policy's cap of 2 agents per session; any extra agent (a second reviewer, a specialist pass) does count and needs explicit approval (see the `claude-shared` README).
 
 ### Step 1 — Read the change
 
