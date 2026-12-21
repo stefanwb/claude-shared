@@ -13,17 +13,21 @@
 # Requires: bash 3.2+ (macOS /bin/bash works), jq. Uses flock (util-linux)
 # when present; falls back to a mkdir spin lock on hosts without it (macOS).
 #
-# Spawns of the claude-shared:tech-lead reviewer are not counted: a PR/MR review
-# the user asked for is already approved. Any tech-lead spawn is exempt, since
-# the hook cannot tell a requested review from another use.
+# Spawns of the claude-shared:tech-lead reviewer do not count toward that cap:
+# a PR/MR review the user asked for is already approved. The hook cannot tell a
+# requested review from another use, so it gives every tech-lead spawn its own,
+# separate cap (default 3) to stop a reviewer fan-out.
 #
 # Override the cap globally:      CLAUDE_AGENT_SPAWN_LIMIT=4
 # Raise the cap for one session:  echo 4 > <state-dir>/agent-spawns.allow
+# Reviewer cap: CLAUDE_REVIEW_SPAWN_LIMIT=5 globally, or
+#   echo 5 > <state-dir>/agent-reviews.allow for one session.
 #   The denial message prints the exact path. Run it via `! echo ...` in the
 #   prompt, or let Claude run it only after you approved in the conversation.
 set -euo pipefail
 
 limit="${CLAUDE_AGENT_SPAWN_LIMIT:-2}"
+review_limit="${CLAUDE_REVIEW_SPAWN_LIMIT:-3}"
 input="$(cat)"
 
 tool="$(printf '%s' "$input" | jq -r '.tool_name // empty')"
@@ -37,6 +41,8 @@ mkdir -p "$state_dir"
 count_file="$state_dir/agent-spawns.count"
 allow_file="$state_dir/agent-spawns.allow"
 lock_path="$state_dir/agent-spawns.lock"
+review_count_file="$state_dir/agent-reviews.count"
+review_allow_file="$state_dir/agent-reviews.allow"
 
 deny() {
   jq -n --arg reason "$1" '{
@@ -88,7 +94,17 @@ case "$tool" in
     ;;
   Agent)
     subagent="$(printf '%s' "$input" | jq -r '.tool_input.subagent_type // empty')"
-    [ "$subagent" = "claude-shared:tech-lead" ] && exit 0
+    if [ "$subagent" = "claude-shared:tech-lead" ]; then
+      reviews="$(first_line "$review_count_file")"
+      reviews="${reviews:-0}"
+      review_cap="$(first_line "$review_allow_file")"
+      review_cap="${review_cap:-$review_limit}"
+      if [ $((reviews + 1)) -gt "$review_cap" ]; then
+        deny "Reviewer spawn limit reached: $reviews of $review_cap tech-lead reviewers already spawned this session. A review is one reviewer; do not fan out. Stop and ask the user for explicit approval before spawning more. If the user approves in this conversation, raise the reviewer cap with: echo <new-cap> > $review_allow_file — then retry. Do not run that command without the user's approval."
+      fi
+      printf '%s\n' "$((reviews + 1))" > "$review_count_file"
+      exit 0
+    fi
     next=$((count + 1))
     if [ "$next" -gt "$cap" ]; then
       deny "Agent spawn limit reached: $count of $cap subagents already spawned this session. Stop and ask the user for explicit approval before spawning more. $approve_hint"
