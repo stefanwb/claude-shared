@@ -13,7 +13,6 @@ agents/                             # claude-shared: agent definitions
 skills/                             # claude-shared: skills
 hooks/                              # claude-shared: spawn-cap hook + hooks.json
 plugins/guardrails/                 # Plugin `guardrails`: command and file-edit guards
-claude-code-multi-agent-iterm2.md   # Host-side iTerm2/tmux setup for agent teams (non-Docker)
 ```
 
 ## Usage
@@ -74,7 +73,6 @@ Running inside `claude-docker`? Enable the plugins in the container's settings t
 |-------|-------------|
 | `github` | `gh` reference: PR creation, inline reviews via `gh api`, run monitoring, review policy |
 | `gitlab` | `glab` reference: MR creation/update, inline MR review via `glab api`, CI status/trace/retry, VPN diagnostics |
-| `create-team` | Creates an agent team with `TeamCreate`; enforces the delegation cap below |
 | `spec` | Spec-Driven Development (OpenSpec format, behavioral testing, backfilling) |
 | `wrapup` | Answers "are we done?": checks this session's uncommitted edits, unpushed commits, PR state and background work before you quit |
 
@@ -91,14 +89,14 @@ Running inside `claude-docker`? Enable the plugins in the container's settings t
 Two rules apply across the agents, skills, and hook in this repo:
 
 1. **PR/MR reviews run on Opus at medium effort.** The `tech-lead` agent pins `model: opus` and `effort: medium`; the `claude-shared:github` and `claude-shared:gitlab` skills route reviews to it. `/code-review medium` is the fallback when the session model is already Opus (it runs on the session model; always type the level, a bare `/code-review` reuses the last level typed). Medium effort keeps findings high-confidence while giving the reviewer enough depth to trace non-obvious bugs.
-2. **At most 2 spawned agents per session without explicit approval.** `Workflow` runs always need approval. The `create-team` skill and the `tech-lead` agent (which cannot spawn at all) follow this in their instructions; `limit-agent-spawns.sh` enforces it. A PR/MR review you ask for is already approved and does not count: the hook skips `claude-shared:tech-lead` spawns. The hook denies with a message that tells Claude to stop and ask, and prints the command that raises the cap once you have approved.
+2. **At most 2 spawned agents per session without explicit approval.** `Workflow` runs always need approval. `limit-agent-spawns.sh` enforces it, and the `tech-lead` agent cannot spawn at all. A PR/MR review you ask for is already approved and does not count: the hook skips `claude-shared:tech-lead` spawns. The hook denies with a message that tells Claude to stop and ask, and prints the command that raises the cap once you have approved.
 
 Put the same two rules in your global `~/.claude/CLAUDE.md` so the main session follows them even when no agent or skill is loaded:
 
 ```markdown
 ## Reviews and Delegation
 - Delegate PR/MR reviews to the `claude-shared:tech-lead` agent (it pins model and effort); load the `claude-shared:github`/`gitlab` skill first for the review workflow. One reviewer, no fan-out across files or dimensions.
-- Never spawn more than 2 agents (Agent calls, team teammates, Workflow runs) in a session without my explicit approval. Ask first, listing what each agent would do. Workflow runs always need approval.
+- Never spawn more than 2 agents (Agent calls, Workflow runs) in a session without my explicit approval. Ask first, listing what each agent would do. Workflow runs always need approval.
 - A PR/MR review I ask for is already approved: start its one reviewer without asking, and don't count it towards the 2.
 ```
 

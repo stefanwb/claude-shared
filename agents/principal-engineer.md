@@ -48,7 +48,7 @@ Evaluate every option across these dimensions:
 
 ## Before Completing Any Task
 
-Record any learnings worth keeping in your memory files. Ask before committing.
+Record any learnings worth keeping in your memory files. Do not commit unless the brief asks for it; list uncommitted changes in your report instead.
 
 ## Update Your Agent Memory
 

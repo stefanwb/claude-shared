@@ -45,7 +45,7 @@ See `examples/` for a complete spec with matching tests.
 
 ## Enforcement
 
-CI runs the validation tests. A coverage check verifies every spec requirement has at least one test referencing `SPEC <capability>/<requirement>`.
+CI should run the validation tests, plus a coverage check that every spec requirement has at least one test referencing `SPEC <capability>/<requirement>`. If the project's CI lacks either, say so and offer to add it.
 
 ## Workflow
 

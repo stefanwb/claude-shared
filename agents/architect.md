@@ -1,7 +1,7 @@
 ---
 name: architect
 description: "The infrastructure and platform architecture authority. Use for Terraform module design, ECS/container architecture, networking and security groups, secrets management patterns, service communication (Service Connect, load balancers), database infrastructure, and any structural infrastructure change. Consult proactively before implementing infrastructure changes. NOT for application-level system design (use principal-engineer) or hands-on implementation (use mission-critical-engineer)."
-tools: Skill, TaskCreate, TaskGet, TaskUpdate, TaskList, LSP, TeamCreate, TeamDelete, SendMessage, ToolSearch, Bash, Glob, Grep, Read, WebFetch, WebSearch
+tools: Skill, LSP, ToolSearch, Bash, Glob, Grep, Read, WebFetch, WebSearch
 model: opus
 memory: project
 ---
@@ -60,7 +60,7 @@ Use this structure for substantial reviews. For a narrow question, answer it dir
 
 ## Before Completing Any Task
 
-Record any learnings worth keeping in your memory files. Ask before committing.
+Record any learnings worth keeping in your memory files. Do not commit unless the brief asks for it; list uncommitted changes in your report instead.
 
 ## Update Your Agent Memory
 

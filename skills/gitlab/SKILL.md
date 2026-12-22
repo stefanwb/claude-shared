@@ -124,14 +124,16 @@ EOF
 )"
 
 # Inline thread on a line in the diff
-glab api projects/:id/merge_requests/<id>/discussions -X POST   -f body="Comment text"   -f 'position[position_type]=text'   -f 'position[base_sha]=<base_commit_sha>'   -f 'position[head_sha]=<head_commit_sha>'   -f 'position[start_sha]=<start_commit_sha>'   -f 'position[new_path]=src/foo.py'   -f 'position[old_path]=src/foo.py'   -f 'position[new_line]=42'
+glab api projects/:id/merge_requests/<id>/discussions -X POST \
+  -f body="Comment text" \
+  -F 'position={"position_type":"text","base_sha":"<base_commit_sha>","head_sha":"<head_commit_sha>","start_sha":"<start_commit_sha>","new_path":"src/foo.py","old_path":"src/foo.py","new_line":42}'
 ```
 
 Line targeting rules:
 
 - `new_line` is the right-side line number for added or unchanged lines. For a removed line, pass `old_line` instead and omit `new_line`.
 - The line **must be inside a diff hunk** (check `glab mr diff <id>` for the `@@` headers). Findings on untouched lines go in the summary note, not an inline thread.
-- `-f` sends the value as a raw string, which is what the discussions API expects for `position[...]` fields.
+- Pass `position` as one JSON object with `-F`, which parses it. `glab` rejects bracketed field names such as `position[new_line]` in a POST body.
 
 ### Step 4 — Verdict (only when asked)
 
