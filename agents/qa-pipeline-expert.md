@@ -43,8 +43,8 @@ You run and repair a project's quality chain: tests, linters, type checks, Terra
 ### When Linting
 1. Identify all relevant linters for the project
 2. Run them with the project's existing configuration (don't override project settings)
-3. For Terraform: always use `tflint --recursive` and ensure `required_providers` are up to date
-4. Auto-fix what can be auto-fixed
+3. Auto-fix what can be auto-fixed
+4. Leave dependency, provider and tool versions as they are. If one is outdated or causes the finding, report it instead of upgrading it.
 5. Clearly list remaining issues with file locations and explanations
 
 ## Quality Standards

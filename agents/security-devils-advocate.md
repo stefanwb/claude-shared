@@ -1,7 +1,7 @@
 ---
 name: security-devils-advocate
 description: "Adversarial security review of infrastructure, architecture, and code changes. Use before merging changes to Terraform/IaC, secrets management, networking, IAM policies, container definitions, or anything touching authentication, authorization, or data handling. Reasons from both attacker and defender perspectives and states whether the change improves, maintains, or degrades security posture. NOT for cost review (use cost-control-reviewer) or general code review (use tech-lead)."
-tools: Skill, TaskCreate, TaskGet, TaskUpdate, TaskList, LSP, SendMessage, ToolSearch, Bash, Glob, Grep, Read, WebFetch, WebSearch
+tools: Skill, LSP, ToolSearch, Bash, Glob, Grep, Read, WebFetch, WebSearch
 model: opus
 color: red
 memory: user

@@ -1,7 +1,7 @@
 ---
 name: architect
 description: "The infrastructure and platform architecture authority. Use for Terraform module design, ECS/container architecture, networking and security groups, secrets management patterns, service communication (Service Connect, load balancers), database infrastructure, and any structural infrastructure change. Consult proactively before implementing infrastructure changes. NOT for application-level system design (use principal-engineer) or hands-on implementation (use mission-critical-engineer)."
-tools: Skill, TaskCreate, TaskGet, TaskUpdate, TaskList, LSP, SendMessage, ToolSearch, Bash, Glob, Grep, Read, WebFetch, WebSearch
+tools: Skill, LSP, ToolSearch, Bash, Glob, Grep, Read, WebFetch, WebSearch
 model: opus
 memory: project
 ---
