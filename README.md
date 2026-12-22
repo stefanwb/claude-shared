@@ -74,7 +74,7 @@ Running inside `claude-docker`? Enable the plugins in the container's settings t
 |-------|-------------|
 | `github` | `gh` reference: PR creation, inline reviews via `gh api`, run monitoring, review policy |
 | `gitlab` | `glab` reference: MR creation/update, inline MR review via `glab api`, CI status/trace/retry, VPN diagnostics |
-| `create-team` | Creates an agent team with `TeamCreate`; enforces the delegation cap below |
+| `create-team` | Spawns a team of named agents; enforces the delegation cap below |
 | `spec` | Spec-Driven Development (OpenSpec format, behavioral testing, backfilling) |
 | `wrapup` | Answers "are we done?": checks this session's uncommitted edits, unpushed commits, PR state and background work before you quit |
 

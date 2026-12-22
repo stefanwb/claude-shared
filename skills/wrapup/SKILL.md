@@ -15,7 +15,7 @@ Check, only for this session's work:
 5. Scratchpad files worth keeping (the scratchpad does not survive the container).
 6. Open questions, drafts not yet sent, follow-ups or decisions that live only in this conversation.
 
-Reply in at most 5 lines:
+Keep the reply short, but list every open item, one line each:
 - First line: `Safe to quit.` or `Not yet:` followed by the items.
 - If there are items, end with one offer that fixes all of them ("Commit, push and update the PR?"). Do not ask about each item separately.
 - If something is better left open, give the branch/PR and the next step in one line, so a resume is quick.

@@ -109,12 +109,12 @@ gh pr view <PR> --json headRefOid --jq '.headRefOid'
 Never split findings across multiple reviews. The author may commit the first batch before the second lands.
 
 ```sh
-gh api repos/{owner}/{repo}/pulls/<PR>/reviews \
-  --method POST \
-  --field commit_id="<SHA>" \
-  --field event="COMMENT" \
-  --field body="Overall review notes." \
-  --field 'comments=[
+gh api repos/{owner}/{repo}/pulls/<PR>/reviews --method POST --input - <<'JSON'
+{
+  "commit_id": "<SHA>",
+  "event": "COMMENT",
+  "body": "Overall review notes.",
+  "comments": [
     {
       "path": "src/foo.py",
       "line": 42,
@@ -126,8 +126,12 @@ gh api repos/{owner}/{repo}/pulls/<PR>/reviews \
       "line": 14,
       "body": "Multi-line comment spanning lines 10–14."
     }
-  ]'
+  ]
+}
+JSON
 ```
+
+Send the review as a JSON body with `--input`. `--field` does not parse arrays, so `--field 'comments=[...]'` sends the list as a string.
 
 `event` values: `COMMENT` (no verdict), `APPROVE`, `REQUEST_CHANGES`.
 
