@@ -102,9 +102,25 @@ glab mr diff <id>                # full diff
 
 If the title or description no longer matches the diff, refresh it first (see *Keeping MRs in sync*) — a review against a stale description wastes the reviewer's time.
 
-### Step 2 — Fetch the diff refs (needed for inline comments)
+### Step 2 — Post the review
 
-Fetch these immediately before posting. A push to the source branch changes `head_commit_sha` and stale refs are rejected.
+**Default: one note, no inline threads.** Put the verdict and every finding in a single note, each finding with its `file:line`. Add inline threads only when the user asks for them.
+
+```sh
+glab mr note <id> -m "$(cat <<'EOF'
+Overall verdict.
+
+- `src/foo.py:42`: first finding.
+- `src/foo.py:10-14`: second finding.
+EOF
+)"
+```
+
+### Inline threads (only when the user asks)
+
+Post one summary note plus one inline thread per finding, all in one pass; the author may start fixing the first batch before a second one lands.
+
+Each thread needs the diff refs. Fetch these immediately before posting. A push to the source branch changes `head_commit_sha` and stale refs are rejected.
 
 ```sh
 glab api projects/:id/merge_requests/<id>/versions --jq '.[0] | {base_commit_sha, head_commit_sha, start_commit_sha}'
@@ -112,18 +128,7 @@ glab api projects/:id/merge_requests/<id>/versions --jq '.[0] | {base_commit_sha
 
 `:id` is resolved by `glab` to the current project, so this works from inside the repo checkout.
 
-### Step 3 — Post the review
-
-Post one summary note plus one inline thread per finding. Post everything in one pass; the author may start fixing the first batch before a second one lands.
-
 ```sh
-# Summary note (verdict + anything that cannot be anchored to a diff line)
-glab mr note <id> -m "$(cat <<'EOF'
-Overall review notes.
-EOF
-)"
-
-# Inline thread on a line in the diff
 glab api projects/:id/merge_requests/<id>/discussions -X POST \
   -f body="Comment text" \
   -F 'position={"position_type":"text","base_sha":"<base_commit_sha>","head_sha":"<head_commit_sha>","start_sha":"<start_commit_sha>","new_path":"src/foo.py","old_path":"src/foo.py","new_line":42}'
@@ -135,7 +140,7 @@ Line targeting rules:
 - The line **must be inside a diff hunk** (check `glab mr diff <id>` for the `@@` headers). Findings on untouched lines go in the summary note, not an inline thread.
 - Pass `position` as one JSON object with `-F`, which parses it. `glab` rejects bracketed field names such as `position[new_line]` in a POST body.
 
-### Step 4 — Verdict (only when asked)
+### Step 3 — Verdict (only when asked)
 
 Approve or revoke only when the user explicitly asks for a verdict; a review with findings ends at the notes.
 

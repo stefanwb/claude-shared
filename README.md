@@ -71,8 +71,8 @@ Running inside `claude-docker`? Enable the plugins in the container's settings t
 
 | Skill | Description |
 |-------|-------------|
-| `github` | `gh` reference: PR creation, inline reviews via `gh api`, run monitoring, review policy |
-| `gitlab` | `glab` reference: MR creation/update, inline MR review via `glab api`, CI status/trace/retry, VPN diagnostics |
+| `github` | `gh` reference: PR creation, single-post reviews via `gh api`, run monitoring, review policy |
+| `gitlab` | `glab` reference: MR creation/update, single-post MR review via `glab mr note`, CI status/trace/retry, VPN diagnostics |
 | `spec` | Spec-Driven Development (OpenSpec format, behavioral testing, backfilling) |
 | `wrapup` | Answers "are we done?": checks this session's uncommitted edits, unpushed commits, PR state and background work before you quit |
 

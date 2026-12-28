@@ -1,6 +1,6 @@
 ---
 name: github
-description: Reference for the `gh` CLI tool — PR creation, viewing, inline code review via gh api, and run monitoring. Use when working with GitHub pull requests, reviews, or CI runs.
+description: Reference for the `gh` CLI tool — PR creation, viewing, code review via gh api, and run monitoring. Use when working with GitHub pull requests, reviews, or CI runs.
 argument-hint: [pr|review|run]
 ---
 
@@ -94,7 +94,9 @@ gh run watch <id>               # stream until complete
 
 ## PR Reviews via `gh api`
 
-**Do NOT use `gh pr review`** — it cannot submit inline comments. Use `gh api` for all reviews.
+**Default: one post, no inline comments.** Put the verdict and every finding in the review body, each finding with its `file:line`. Add inline comments only when the user asks for them.
+
+**Do NOT use `gh pr review`** — it cannot pin the review to a commit. Use `gh api` for all reviews.
 
 ### Step 1 — Fetch the HEAD commit SHA
 
@@ -104,7 +106,7 @@ Always do this immediately before submitting. If the branch updated since you la
 gh pr view <PR> --json headRefOid --jq '.headRefOid'
 ```
 
-### Step 2 — Submit ONE review with body + all inline comments
+### Step 2 — Submit ONE review with all findings in the body
 
 Never split findings across multiple reviews. The author may commit the first batch before the second lands.
 
@@ -113,35 +115,31 @@ gh api repos/{owner}/{repo}/pulls/<PR>/reviews --method POST --input - <<'JSON'
 {
   "commit_id": "<SHA>",
   "event": "COMMENT",
-  "body": "Overall review notes.",
-  "comments": [
-    {
-      "path": "src/foo.py",
-      "line": 42,
-      "body": "Plain comment on a single line."
-    },
-    {
-      "path": "src/foo.py",
-      "start_line": 10,
-      "line": 14,
-      "body": "Multi-line comment spanning lines 10–14."
-    }
-  ]
+  "body": "Overall verdict.\n\n- `src/foo.py:42`: first finding.\n- `src/foo.py:10-14`: second finding."
 }
 JSON
 ```
 
-Send the review as a JSON body with `--input`. `--field` does not parse arrays, so `--field 'comments=[...]'` sends the list as a string.
-
 `event` values: `COMMENT` (no verdict), `APPROVE`, `REQUEST_CHANGES`.
 
-### Inline comment line targeting rules
+### Inline comments (only when the user asks)
+
+Add a `comments` array to the same JSON body, so it stays one review:
+
+```json
+"comments": [
+  { "path": "src/foo.py", "line": 42, "body": "Comment on a single line." },
+  { "path": "src/foo.py", "start_line": 10, "line": 14, "body": "Comment on lines 10–14." }
+]
+```
+
+Keep using `--input`: `--field` does not parse arrays, so `--field 'comments=[...]'` sends the list as a string.
 
 - `line` and `start_line` are **right-side file line numbers** and **must fall within a diff hunk**. Lines outside the diff cannot be targeted.
 - To verify a line is in the diff: `gh pr diff <PR>` and check the `@@` hunk headers.
 - If a line is not in the diff, write the feedback in the top-level `body` instead — do not attempt an inline comment on that line.
 
-### Suggestion blocks
+### Suggestion blocks (inline comments only)
 
 Suggestions replace the targeted lines when the author clicks "Commit suggestion". Constraints:
 
