@@ -94,7 +94,7 @@ gh run watch <id>               # stream until complete
 
 ## PR Reviews via `gh api`
 
-**Default: one post, no inline comments.** Put the verdict and every finding in the review body, each finding with its `file:line`. Add inline comments only when the user asks for them.
+**Default: one post, no inline comments.** Put the verdict and every finding in the review body, each finding with its `file:line`. Add inline comments only when the user asks for them. Why: expect a review written by an agent to be read by the author's agent too. One post gives it, and the author, all findings in one place; inline comments serve a human going through the diff.
 
 **Do NOT use `gh pr review`** — it cannot pin the review to a commit. Use `gh api` for all reviews.
 

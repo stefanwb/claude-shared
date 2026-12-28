@@ -104,7 +104,7 @@ If the title or description no longer matches the diff, refresh it first (see *K
 
 ### Step 2 — Post the review
 
-**Default: one note, no inline threads.** Put the verdict and every finding in a single note, each finding with its `file:line`. Add inline threads only when the user asks for them.
+**Default: one note, no inline threads.** Put the verdict and every finding in a single note, each finding with its `file:line`. Add inline threads only when the user asks for them. Why: expect a review written by an agent to be read by the author's agent too. One post gives it, and the author, all findings in one place; inline comments serve a human going through the diff.
 
 ```sh
 glab mr note <id> -m "$(cat <<'EOF'
