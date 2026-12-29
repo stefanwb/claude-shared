@@ -85,7 +85,7 @@ gh run watch <id>               # stream until complete
 
 ## Reviewing a PR
 
-**Model and effort.** PR reviews run on Opus at **medium** effort. Delegate the review to the `claude-shared:tech-lead` agent; its definition pins `model: opus` and `effort: medium`, so it is the default path. `/code-review medium` is an alternative only when the session model is already Opus, because `/code-review` runs on the session model. Always type the level: a bare `/code-review` reuses whatever level was typed last, not `medium`. Do not review at the session's default (higher) effort and do not switch to another model.
+**Model and effort.** PR reviews run on Opus at **medium** effort. Delegate the review to the `swb:tech-lead` agent; its definition pins `model: opus` and `effort: medium`, so it is the default path. `/code-review medium` is an alternative only when the session model is already Opus, because `/code-review` runs on the session model. Always type the level: a bare `/code-review` reuses whatever level was typed last, not `medium`. Do not review at the session's default (higher) effort and do not switch to another model.
 
 **One reviewer, no fan-out.** A review is a single agent's job. Do not spawn extra agents to split a review by file, dimension, or verification pass. If a change needs a specialist pass (security, cost), name it in the review and let the user decide. The one reviewer for a review the user asked for is pre-approved and does not count toward the delegation policy's cap of 2 agents per session; any extra agent (a second reviewer, a specialist pass) does count and needs explicit approval (see the `claude-shared` README).
 
@@ -93,7 +93,7 @@ gh run watch <id>               # stream until complete
 
 1. `gh pr view <PR>` and `gh pr diff <PR>` to read the change.
 2. If the title or body no longer matches the diff: on the user's own PR, refresh it first (see *Keeping PRs in sync*); on someone else's, leave it and mention it in the review.
-3. Review via `claude-shared:tech-lead` (or `/code-review medium` when the session model is Opus). Fewer, high-confidence findings beat broad speculative ones.
+3. Review via `swb:tech-lead` (or `/code-review medium` when the session model is Opus). Fewer, high-confidence findings beat broad speculative ones.
 4. Show the user the exact review text and wait for their go. Then post one review with all findings via `gh api` (below). Never split findings across multiple reviews.
 
 ## PR Reviews via `gh api`

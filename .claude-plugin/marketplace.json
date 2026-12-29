@@ -4,7 +4,7 @@
   "description": "Shared Claude Code agents, skills and hooks.",
   "plugins": [
     {
-      "name": "claude-shared",
+      "name": "swb",
       "source": "./",
       "description": "Engineering agents, the github/gitlab/spec/wrapup skills, and the agent spawn-cap hook."
     },
@@ -13,5 +13,8 @@
       "source": "./plugins/guardrails",
       "description": "PreToolUse hooks that block dangerous shell commands and edits to secrets, lockfiles and Claude settings."
     }
-  ]
+  ],
+  "renames": {
+    "claude-shared": "swb"
+  }
 }
