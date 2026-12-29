@@ -46,6 +46,10 @@ EOF
 
 `--body` replaces the whole body. Read the current body first (`gh pr view 123 --json body --jq '.body'`) if you only mean to amend part of it.
 
+## Test plan
+
+**The test plan only has checks that can be done before the merge.** Otherwise the PR is never ready to merge. Tell the user about post-merge steps separately.
+
 ## Keeping PRs in sync
 
 **Before asking the user to review a PR, the title and body must describe the current diff.** This is a gate, not a nicety: do not post "ready for review", request a reviewer, or hand the PR back to the user until you have re-read the diff and confirmed the title and body still match it.
