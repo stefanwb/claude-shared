@@ -104,9 +104,11 @@ glab mr view <id> -F json        # full MR object as JSON (filter with --jq)
 glab mr diff <id>                # full diff
 ```
 
-If the title or description no longer matches the diff, refresh it first (see *Keeping MRs in sync*) — a review against a stale description wastes the reviewer's time.
+If the title or description no longer matches the diff: on the user's own MR, refresh it first (see *Keeping MRs in sync*); on someone else's, leave it and mention it in the review.
 
 ### Step 2 — Post the review
+
+Show the user the exact review text and wait for their go before posting.
 
 **Default: one note, no inline threads.** Put the verdict and every finding in a single note, each finding with its `file:line`. Add inline threads only when the user asks for them. Why: expect a review written by an agent to be read by the author's agent too. One post gives it, and the author, all findings in one place; inline comments serve a human going through the diff.
 
