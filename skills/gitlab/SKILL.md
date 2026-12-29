@@ -64,6 +64,10 @@ glab mr note 45 -m "Closing — superseded by direct commits on main."
 glab mr close 45
 ```
 
+## Test plan
+
+**The test plan only has checks that can be done before the merge.** Otherwise the MR is never ready to merge. Tell the user about post-merge steps separately.
+
 ## Keeping MRs in sync
 
 **Before asking the user to review an MR, the title and description must describe the current diff.** This is a gate, not a nicety: do not post "ready for review", assign a reviewer, mark an MR ready, or hand it back to the user until you have re-read the diff and confirmed the title and description still match it.
