@@ -7,13 +7,13 @@
 # stop and ask. A hook "ask" decision is silently downgraded to "allow" in auto
 # and bypassPermissions modes, so "deny" is the only decision that holds there.
 #
-# The claude-shared plugin registers it via hooks/hooks.json (matcher
+# The swb plugin registers it via hooks/hooks.json (matcher
 # "Agent|Workflow"). Without the plugin, register it in settings.json with
 # the same matcher.
 # Requires: bash 3.2+ (macOS /bin/bash works), jq. Uses flock (util-linux)
 # when present; falls back to a mkdir spin lock on hosts without it (macOS).
 #
-# Spawns of the claude-shared:tech-lead reviewer are not counted: a PR/MR review
+# Spawns of the swb:tech-lead reviewer are not counted: a PR/MR review
 # the user asked for is already approved. Any tech-lead spawn is exempt, since
 # the hook cannot tell a requested review from another use.
 #
@@ -88,7 +88,7 @@ case "$tool" in
     ;;
   Agent)
     subagent="$(printf '%s' "$input" | jq -r '.tool_input.subagent_type // empty')"
-    [ "$subagent" = "claude-shared:tech-lead" ] && exit 0
+    [ "$subagent" = "swb:tech-lead" ] && exit 0
     next=$((count + 1))
     if [ "$next" -gt "$cap" ]; then
       deny "Agent spawn limit reached: $count of $cap subagents already spawned this session. Stop and ask the user for explicit approval before spawning more. $approve_hint"
