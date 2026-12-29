@@ -1,6 +1,6 @@
 {
   "name": "claude-shared",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Engineering agents, the github/gitlab/spec/wrapup skills, and the agent spawn-cap hook.",
 
   "author": {

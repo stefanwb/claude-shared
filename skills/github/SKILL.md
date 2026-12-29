@@ -92,9 +92,9 @@ gh run watch <id>               # stream until complete
 **Workflow.**
 
 1. `gh pr view <PR>` and `gh pr diff <PR>` to read the change.
-2. If the title or body no longer matches the diff, refresh it first (see *Keeping PRs in sync*) — a review against a stale description wastes the reviewer's time.
+2. If the title or body no longer matches the diff: on the user's own PR, refresh it first (see *Keeping PRs in sync*); on someone else's, leave it and mention it in the review.
 3. Review via `claude-shared:tech-lead` (or `/code-review medium` when the session model is Opus). Fewer, high-confidence findings beat broad speculative ones.
-4. Post one review with all findings via `gh api` (below). Never split findings across multiple reviews.
+4. Show the user the exact review text and wait for their go. Then post one review with all findings via `gh api` (below). Never split findings across multiple reviews.
 
 ## PR Reviews via `gh api`
 
